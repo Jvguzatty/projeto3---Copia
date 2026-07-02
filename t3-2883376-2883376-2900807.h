@@ -16,20 +16,22 @@
 /** Estrutura do decisor. Este é um decisor muito burro, não tem nada... */
 #define MAX_DIM 20
 
+
+//coordenads
 typedef struct {
-    int x;
+    int x; 
     int y;
 } Passo;
 
 typedef struct
 {
-   int altura;
+    int altura;
     int largura;
-    int **visitado;
+    int **visitado; //matriz que marca locais visitados.
     int **seguro; // 0 = desconhecido/suspeito, 1 = garantido seguro
-    Passo *historico; //Passo historico[MAX_DIM * MAX_DIM * 400];
-    int topo_historico;
-    int modo_retorno;
+    Passo *historico; //vetor de movimentos que o robo faz
+    int topo_historico; // numero de movimentos o robo fez.
+    int modo_retorno; //flag de retorno ao spawn
 
 } Decisor;
 
