@@ -17,7 +17,7 @@
 #define MAX_DIM 20
 
 
-//coordenads
+//coordenadas
 typedef struct {
     int x; 
     int y;
