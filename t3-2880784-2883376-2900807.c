@@ -16,7 +16,7 @@
 #include <stdlib.h>
 #include <string.h>
 
-#include "decisor_aleatorio.h"
+#include "t3-2880784-2883376-2900807.h"
 
 /*============================================================================*/
 /** Simplesmente aloca um Decisor.
