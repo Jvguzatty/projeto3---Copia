@@ -41,8 +41,6 @@ Decisor* criaDecisor (int altura, int largura)
     d->seguro = (int**)malloc(sizeof(int*)*altura);
 
     d->historico = (Passo*)malloc(sizeof(Passo)*MAX_DIM*MAX_DIM*400);
-    //memset(d->visitado, 0, sizeof(d->visitado));
-    //memset(d->seguro, 0, sizeof(d->seguro));
 
     for(i=0;i<altura;i++){
         d->visitado[i]=(int*)malloc(sizeof(int)*largura);
@@ -102,6 +100,9 @@ void destroiDecisor (Decisor* d)
  * Valor de Retorno: a direção do próximo movimento: 1 – para cima, 2 – para baixo, 3 – para a esquerda, 4 – para a direita. */
 
  // Função auxiliar para obter a direção oposta (usada no recuo)
+
+//=============================================================================================================================//
+//FUNÇÕES QUE CRIAMOS:
 
 
 int direcaoOposta(int dir) {
@@ -173,6 +174,10 @@ int casa_nao_visitada(Decisor *d,Coordenada pos){
     }
     return -10;//Passou pelo for e nao retornou
 }
+//=============================================================================================================================//
+
+
+//FUNÇÃO PRINCIPAL:
 
 int proximoMovimento (Decisor* d, Coordenada pos, int agua, int n_lava)
 {
@@ -215,6 +220,4 @@ int proximoMovimento (Decisor* d, Coordenada pos, int agua, int n_lava)
     return (1 + (rand() % 4));
 }
 
-/*============================================================================*/
-
-/////////////////////////////////////////////////////////////////////////////////////////////////////////////
+/*==========================================================================================================================*/
