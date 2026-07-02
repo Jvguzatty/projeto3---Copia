@@ -102,8 +102,8 @@ void destroiDecisor (Decisor* d)
  // Função auxiliar para obter a direção oposta (usada no recuo)
 
 //=============================================================================================================================//
-//FUNÇÕES QUE CRIAMOS:
 
+//FUNÇÕES QUE CRIAMOS:
 
 int direcaoOposta(int dir) {
     if (dir == DIR_MOVIMENTO_CIMA) return DIR_MOVIMENTO_BAIXO;
@@ -130,6 +130,9 @@ int retorno(Decisor *d){
         return DIR_MOVIMENTO_CIMA; // Fallback de salvaguarda
 }
 
+
+
+
 int vizinho_seguro_nao_visitado(Decisor *d,Coordenada pos){
 
   int dirs[4] = {DIR_MOVIMENTO_CIMA, DIR_MOVIMENTO_BAIXO, DIR_MOVIMENTO_ESQUERDA, DIR_MOVIMENTO_DIREITA};
@@ -137,8 +140,9 @@ int vizinho_seguro_nao_visitado(Decisor *d,Coordenada pos){
     int dy[4] = {-1, 1, 0, 0};
 
     for (int i = 0; i < 4; i++) {
+        //usados para localizar os vizinhos da posicao x && y;
         int ny = pos.y + dy[i];
-        int nx = pos.x + dx[i];
+        int nx = pos.x + dx[i];     
 
         if (ny >= 0 && ny < d->altura && nx >= 0 && nx < d->largura) {
             if (d->seguro[ny][nx] && !d->visitado[ny][nx]) {
@@ -174,6 +178,7 @@ int casa_nao_visitada(Decisor *d,Coordenada pos){
     }
     return -10;//Passou pelo for e nao retornou
 }
+
 //=============================================================================================================================//
 
 
